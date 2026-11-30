@@ -9,13 +9,13 @@ from datetime import date, datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import audit
 
 ASSET_DIR = Path(__file__).resolve().parent
 SOURCE_DECK = ASSET_DIR / "Shadow_Boundary_Second_Presentation.pptx"
-OUTPUT_DECK = ASSET_DIR / "Shadow_Boundary_Third_Presentation.pptx"
+OUTPUT_DECK = ROOT / "Shadow_Boundary_Third_Presentation.pptx"
 EMU_PER_INCH = 914400
 
 NS = {
