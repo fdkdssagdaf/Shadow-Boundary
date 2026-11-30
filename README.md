@@ -1,42 +1,42 @@
-# Shadow Boundary
+# 그림자 경계 (Shadow Boundary)
 
-Shadow Boundary is a 2D puzzle platform game. Switch between the real and shadow worlds to climb the platforms, move a box onto a switch, and reach the elevated exit.
+현실과 그림자 세계를 오가며 발판을 올라가고, 상자로 스위치를 눌러 위쪽 출구로 탈출하는 2D 퍼즐 플랫폼 게임입니다.
 
-## Project files
+## 저장소 구성
 
-- `shadow_boundary/` contains the Pico2D and browser game source, tests, and presentation build inputs.
-- [audit.py](./audit.py) generates the Git activity report.
-- [git-audit-report.html](./git-audit-report.html) contains the report snapshot used in the presentation.
-- The final PowerPoint, browser preview, and submission ZIP are in the repository root.
+- `shadow_boundary/`: Pico2D 및 브라우저 게임 소스, 테스트, 발표자료 생성에 필요한 원본 파일
+- [audit.py](./audit.py): Git 개발 통계 보고서 생성 스크립트
+- [git-audit-report.html](./git-audit-report.html): 발표자료에 사용한 통계 보고서
+- 저장소 최상위: 최종 발표 PPT, 브라우저 미리보기, 제출 ZIP
 
-## Run the game
+## 게임 실행
 
-Open [shadow_boundary_game.html](./shadow_boundary/shadow_boundary_game.html) in a browser to play without Pico2D.
+Pico2D 설치 없이 하려면 [브라우저 게임](./shadow_boundary/shadow_boundary_game.html)을 엽니다.
 
-For the Pico2D version, install Pico2D and run from the repository root:
+Pico2D 버전은 Pico2D를 설치한 뒤 저장소 최상위 폴더에서 실행합니다.
 
 ```powershell
 python shadow_boundary\shadow_boundary_demo.py
 ```
 
-Or run [run_shadow_boundary_demo.bat](./shadow_boundary/run_shadow_boundary_demo.bat).
+또는 [run_shadow_boundary_demo.bat](./shadow_boundary/run_shadow_boundary_demo.bat)을 실행합니다.
 
-## Tests
+## 테스트
 
 ```powershell
 python -m unittest discover -s shadow_boundary -p "test_*.py"
 ```
 
-## Presentation
+## 발표 및 통계 자료
 
-- [Third-presentation PowerPoint](./Shadow_Boundary_Third_Presentation.pptx)
-- [Browser preview](./Shadow_Boundary_Third_Presentation.html)
-- [Single-file submission ZIP](./Shadow_Boundary_3rd_Submission.zip)
-- [Repository URL](./GitHub_Link.txt)
+- [3차 발표 PPT](./Shadow_Boundary_Third_Presentation.pptx)
+- [브라우저 미리보기](./Shadow_Boundary_Third_Presentation.html)
+- [제출 ZIP](./Shadow_Boundary_3rd_Submission.zip)
+- [GitHub 저장소 주소](./GitHub_Link.txt)
 
-The included statistics are a snapshot generated from the original course repository on 2026-12-01.
+포함된 통계는 2026년 12월 1일에 기존 수업 저장소를 기준으로 생성한 스냅샷입니다.
 
-## Commit history
+## 커밋 기록
 
-- [All commits](https://github.com/fdkdssagdaf/Shadow-Boundary/commits/main)
-- [Game-source commits](https://github.com/fdkdssagdaf/Shadow-Boundary/commits/main/shadow_boundary/shadow_boundary_demo.py)
+- [전체 커밋 기록](https://github.com/fdkdssagdaf/Shadow-Boundary/commits/main)
+- [게임 소스 커밋 기록](https://github.com/fdkdssagdaf/Shadow-Boundary/commits/main/shadow_boundary/shadow_boundary_demo.py)
