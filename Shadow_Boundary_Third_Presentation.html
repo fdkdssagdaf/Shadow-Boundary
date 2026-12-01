@@ -20,6 +20,11 @@
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 12px}
     .stat{padding:13px;border-radius:10px;background:#17243a;color:#bfdbfe}
     .stat b{display:block;font-size:clamp(19px,2.4vw,32px);color:#fff;margin-top:5px}
+    .scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .scope{padding:18px;border:1px solid #334155;border-radius:12px;background:#17243a}
+    .scope h3{margin:0 0 8px;font-size:clamp(17px,1.8vw,22px)}
+    .scope .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .scope p{margin:8px 0;font-size:clamp(12px,1.25vw,15px)}
     .chart{display:flex;align-items:flex-end;gap:3px;height:145px;min-width:800px;border-bottom:1px solid #64748b}
     .chart-wrap{overflow-x:auto;flex:none}
     .slot{display:flex;flex:1;align-items:flex-end;height:150px;min-width:8px}
@@ -32,7 +37,7 @@
     button{padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;cursor:pointer}
     @media print{body{background:#fff}.slide{page-break-after:always;min-height:0;width:100%;border:0;border-radius:0}.slide:last-child{page-break-after:auto}nav{display:none}main{padding:0}}
     @media(max-height:500px){.slide{aspect-ratio:auto;height:auto;min-height:0;overflow:visible}}
-    @media(max-width:700px){main{padding:12px}.slide{aspect-ratio:auto;min-height:85vh;padding:8%}.outline,.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){main{padding:12px}.slide{aspect-ratio:auto;min-height:85vh;padding:8%}.outline,.grid,.scope-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
   </style>
 </head>
 <body>
@@ -59,18 +64,31 @@
   </section>
   <section class="slide">
     <div class="eyebrow">02 · GIT DEVELOPMENT STATISTICS</div>
-    <h2>Git 개발 통계</h2>
-    <p class="note">집계 기준 커밋: 7167530 · 보고서 기준일 2026-12-01 · 이후 설명용 문서 변경 제외</p>
-    <div class="stats">
-      <div class="stat">첫 커밋<b>2026-11-02</b></div>
-      <div class="stat">기준일<b>2026-12-01</b></div>
-      <div class="stat">관찰 기간<b>30일</b></div>
-      <div class="stat">전체 커밋<b>8회</b></div>
+    <h2>저장소별 Git 통계</h2>
+    <p class="note">기준일 2026-12-01 · 수업 저장소 전체 이력과 게임 개발 이력을 구분했습니다.</p>
+    <div class="scope-grid">
+      <div class="scope">
+        <h3>수업 저장소 전체 · PPT 제출 기준</h3>
+        <div class="stats">
+          <div class="stat">커밋<b>45회</b></div>
+          <div class="stat">관찰 기간<b>78일</b></div>
+        </div>
+        <p>2026-09-15 ~ 2026-12-01 · 활동일 11일 · 최다 활동일 09-29 (15회)</p>
+        <div class="activity">09-15 2회 · 09-22 9회 · 09-28 1회 · 09-29 15회<br>10-05 2회 · 10-06 7회 · 10-12 1회 · 10-24 1회 · 10-26 2회<br>11-02 2회 · 11-16 3회</div>
+        <p class="note">기준 SHA 86ff384 · 현재 전체 47회 (PPT 기준 이후 2회 추가)</p>
+      </div>
+      <div class="scope">
+        <h3>게임 전용 저장소</h3>
+        <div class="stats">
+          <div class="stat">게임 개발 커밋<b>8회</b></div>
+          <div class="stat">관찰 기간<b>30일</b></div>
+        </div>
+        <p>2026-11-02 ~ 2026-12-01 · 활동일 3일 · 최다 활동일 12-01 (4회)</p>
+        <div class="activity">11-02 1회 · 11-16 3회 · 12-01 4회</div>
+        <p class="note">기준 SHA 7167530 · 현재 main 10회 (게임 개발 8회와 안내 문서 2회)</p>
+      </div>
     </div>
-    <div class="chart-wrap"><div class="chart" id="chart" aria-label="일별 커밋 수"></div></div>
-    <div class="axis"><span>2026-11-02</span><span>2026-12-01</span></div>
-    <div class="activity">최다 활동일 2026-12-01 · 4회　|　활동일 3/30일 (10.0%)<br>일평균 0.27회 · 활동일 평균 2.67회 · 시각 이상 신호 0건</div>
-    <p class="note">집계 대상: main에서 도달 가능한 커밋. 미커밋 로컬 변경 제외. 상세 보고서: git-audit-report.html</p>
+    <p class="note">수업 저장소 전체 통계는 수업 이력을 포함하며, 게임 전용 통계는 Shadow-Boundary 관련 이력만 집계합니다.</p>
   </section>
   <section class="slide">
     <div class="eyebrow">03 · GAME DEMONSTRATION</div>
@@ -83,9 +101,6 @@
 </main>
 <nav><button id="prev" type="button">이전</button><button id="next" type="button">다음</button></nav>
 <script>
-  const counts={"2026-11-02":1,"2026-11-16":3,"2026-12-01":4};
-  const chart=document.getElementById("chart"),first=Date.UTC(2026,10,2),last=Date.UTC(2026,11,1),day=86400000,peak=4;
-  for(let time=first;time<=last;time+=day){const key=new Date(time).toISOString().slice(0,10),count=counts[key]||0,slot=document.createElement("div");slot.className="slot";slot.title=`${key}: ${count}회`;const bar=document.createElement("span");bar.className="bar";bar.style.height=count?`${Math.max(3,150*count/peak)}px`:"0px";slot.appendChild(bar);chart.appendChild(slot)}
   const slides=[...document.querySelectorAll(".slide")];let current=0;
   function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides[current].scrollIntoView({behavior:"smooth",block:"start"})}
   document.getElementById("prev").addEventListener("click",()=>show(current-1));
