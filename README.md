@@ -2,6 +2,14 @@
 
 현실과 그림자 세계를 오가며 발판을 올라가고, 상자로 스위치를 눌러 위쪽 출구로 탈출하는 2D 퍼즐 플랫폼 게임입니다.
 
+## Git 통계
+
+- 첫 커밋: 2026-11-02
+- 기준일: 2026-12-01
+- 관찰 기간: 30일
+- 전체 커밋: 8회
+- [상세 Git 활동 보고서](./git-audit-report.html)
+
 ## 저장소 구성
 
 - `shadow_boundary/`: Pico2D 및 브라우저 게임 소스, 테스트, 발표자료 생성에 필요한 원본 파일
@@ -33,8 +41,6 @@ python -m unittest discover -s shadow_boundary -p "test_*.py"
 - [브라우저 미리보기](./Shadow_Boundary_Third_Presentation.html)
 - [제출 ZIP](./Shadow_Boundary_3rd_Submission.zip)
 - [GitHub 저장소 주소](./GitHub_Link.txt)
-
-포함된 통계는 2026년 12월 1일에 기존 수업 저장소를 기준으로 생성한 스냅샷입니다.
 
 ## 커밋 기록
 

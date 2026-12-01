@@ -60,17 +60,17 @@
   <section class="slide">
     <div class="eyebrow">02 · GIT DEVELOPMENT STATISTICS</div>
     <h2>Git 개발 통계</h2>
-    <p class="note">집계 기준: origin/main · 보고서 기준일 2026-12-01 · 미커밋 변경 제외</p>
+    <p class="note">집계 기준: main · 보고서 기준일 2026-12-01 · 미커밋 변경 제외</p>
     <div class="stats">
-      <div class="stat">첫 커밋<b>2026-09-15</b></div>
+      <div class="stat">첫 커밋<b>2026-11-02</b></div>
       <div class="stat">기준일<b>2026-12-01</b></div>
-      <div class="stat">관찰 기간<b>78일</b></div>
-      <div class="stat">전체 커밋<b>45회</b></div>
+      <div class="stat">관찰 기간<b>30일</b></div>
+      <div class="stat">전체 커밋<b>8회</b></div>
     </div>
     <div class="chart-wrap"><div class="chart" id="chart" aria-label="일별 커밋 수"></div></div>
-    <div class="axis"><span>2026-09-15</span><span>2026-12-01</span></div>
-    <div class="activity">최다 활동일 2026-09-29 · 15회　|　활동일 11/78일 (14.1%)<br>일평균 0.58회 · 활동일 평균 4.09회 · 시각 이상 신호 0건</div>
-    <p class="note">집계 대상: origin/main에서 도달 가능한 커밋. 미커밋 로컬 변경 제외. 상세 보고서: git-audit-report.html</p>
+    <div class="axis"><span>2026-11-02</span><span>2026-12-01</span></div>
+    <div class="activity">최다 활동일 2026-12-01 · 4회　|　활동일 3/30일 (10.0%)<br>일평균 0.27회 · 활동일 평균 2.67회 · 시각 이상 신호 0건</div>
+    <p class="note">집계 대상: main에서 도달 가능한 커밋. 미커밋 로컬 변경 제외. 상세 보고서: git-audit-report.html</p>
   </section>
   <section class="slide">
     <div class="eyebrow">03 · GAME DEMONSTRATION</div>
@@ -83,8 +83,8 @@
 </main>
 <nav><button id="prev" type="button">이전</button><button id="next" type="button">다음</button></nav>
 <script>
-  const counts={"2026-09-15":2,"2026-09-22":9,"2026-09-28":1,"2026-09-29":15,"2026-10-05":2,"2026-10-06":7,"2026-10-12":1,"2026-10-24":1,"2026-10-26":2,"2026-11-02":2,"2026-11-16":3};
-  const chart=document.getElementById("chart"),first=Date.UTC(2026,8,15),last=Date.UTC(2026,11,1),day=86400000,peak=15;
+  const counts={"2026-11-02":1,"2026-11-16":3,"2026-12-01":4};
+  const chart=document.getElementById("chart"),first=Date.UTC(2026,10,2),last=Date.UTC(2026,11,1),day=86400000,peak=4;
   for(let time=first;time<=last;time+=day){const key=new Date(time).toISOString().slice(0,10),count=counts[key]||0,slot=document.createElement("div");slot.className="slot";slot.title=`${key}: ${count}회`;const bar=document.createElement("span");bar.className="bar";bar.style.height=count?`${Math.max(3,150*count/peak)}px`:"0px";slot.appendChild(bar);chart.appendChild(slot)}
   const slides=[...document.querySelectorAll(".slide")];let current=0;
   function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides[current].scrollIntoView({behavior:"smooth",block:"start"})}
